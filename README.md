@@ -19,7 +19,8 @@ Rules:
 - No protected attributes are used.
 - Synthetic cases only.
 
-7 tests cover validation, evidence conflicts, safety blocking and the audit trail.
+7 tests check that the scenarios can be regenerated, that missing or conflicting evidence goes to human review,
+that incomplete or conflicting cases are never finalised, and that the evaluation reports every policy and metric.
 
 ## Next (v0.2)
 - Replace the synthetic programmes with rules transcribed from public eligibility guidance, for example GOV.UK

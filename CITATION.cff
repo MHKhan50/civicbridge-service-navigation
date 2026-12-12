@@ -1,8 +1,9 @@
 cff-version: 1.2.0
 message: "If you use this software, please cite it as below."
-title: "CivicBridge: evidence-grounded public-service navigation"
+title: "CivicBridge: service-request routing and hand-off to a person, with a CLINC150 out-of-scope study"
+abstract: "On CLINC150, a router that sends 81% of in-scope requests automatically lets 9% of out-of-scope requests through, 41% at 95% routed and 80% at 99%; training with an out-of-scope class lowers these to 35% and 62%. Includes an evidence-grounded public-service navigation prototype that never denies automatically."
 version: 0.1.0
-date-released: 2026-12-05
+date-released: 2026-12-12
 authors:
   - family-names: Hussain
     given-names: Muzammal

@@ -3,7 +3,7 @@
 **Can a workflow of small, checkable steps help people find which public services they may be eligible for, while
 never denying anyone automatically and always sending missing or conflicting evidence to a person?**
 
-Version `0.1.0` (prototype) · Python 3.9+ · standard library only · synthetic cases
+Version `0.1.0` (prototype) · Python 3.9+ · standard library only · synthetic cases, plus a real-data study on CLINC150
 
 ## Design
 | Step | Role |
@@ -34,6 +34,38 @@ that incomplete or conflicting cases are never finalised, and that the evaluatio
 pip install -e ".[dev]" && pytest -q
 ```
 See `docs/RESEARCH_PROTOCOL.md` and `REFERENCES.md`.
+
+## Real-data study: routing requests, and handing out-of-scope ones to a person
+
+`oos_study/oos_study.py` uses CLINC150 (Larson et al., EMNLP 2019; CC BY 3.0), "plus" version: 150 everyday service
+intents in 10 domains plus requests that fit none of them (18% of the 5,500 test requests). A router
+should send in-scope requests to the right intent and hand the rest to a person rather than guess. Two routers
+(TF-IDF + logistic regression): one trained on the 150 intents only, one trained with "out of scope" as an extra
+class. Each hands off when its confidence is below a threshold chosen on the validation split for a target share
+of in-scope requests routed automatically.
+
+| Target routed | Closed router: routed | accuracy | out-of-scope let through | With out-of-scope class: routed | accuracy | out-of-scope let through |
+|---|---|---|---|---|---|---|
+| 80% | 81% | 97.4% | 9% | 81% | 97.1% | 8% |
+| 90% | 91% | 95.0% | 23% | 91% | 94.8% | 19% |
+| 95% | 95% | 93.5% | 41% | 95% | 93.0% | 35% |
+| 99% | 99% | 91.8% | 80% | 99% | 91.3% | 62% |
+
+![Routing](oos_study/results/oos_routing.png)
+
+Findings:
+
+1. **Every extra point of automation lets more out-of-scope requests through.** Routing 81% of in-scope requests
+   lets 9% of out-of-scope ones through; routing 95% lets 41% through; routing 99% lets 80% through.
+2. **Training with examples of out-of-scope requests helps, but less than one might hope**: 35% instead of
+   41% at 95% routed, and 62% instead of 80% near full automation. Without any threshold the closed router
+   sends every out-of-scope request somewhere (100%).
+3. **The cost of a safe hand-off rate is human work.** Keeping out-of-scope leaks under about 10% means handing
+   about 19% of in-scope requests to a person. For public services this trade-off should be set
+   deliberately and published, not left to a default threshold.
+
+Limits: one classical classifier; English only; CLINC150's out-of-scope requests are not public-service requests.
+Kaggle CPU notebook: `notebooks/clinc_oos_cpu.ipynb`.
 
 ## Licence and citation
 MIT. See `CITATION.cff`.

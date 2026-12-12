@@ -1,5 +1,7 @@
 # CivicBridge: Public-Service Navigation
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25134619.svg)](https://doi.org/10.5281/zenodo.25134619)
+
 **Can a workflow of small, checkable steps help people find which public services they may be eligible for, while
 never denying anyone automatically and always sending missing or conflicting evidence to a person?**
 

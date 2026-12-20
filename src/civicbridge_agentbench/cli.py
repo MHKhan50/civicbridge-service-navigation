@@ -1,6 +1,8 @@
 import argparse
 import json
-from .core import generate_cases, assess, evaluate
+
+from .core import assess, evaluate, generate_cases
+
 
 def main():
     parser = argparse.ArgumentParser(prog="civicbridge")
@@ -12,9 +14,19 @@ def main():
     args = parser.parse_args()
     if args.command == "demo":
         case = generate_cases(1, 17)[0]
-        print(json.dumps({"case": case.__dict__, "assessment": assess(case, "coordinated_safety_gated").to_dict()}, indent=2))
+        print(
+            json.dumps(
+                {"case": case.__dict__, "assessment": assess(case, "coordinated_safety_gated").to_dict()}, indent=2
+            )
+        )
     else:
-        print(json.dumps({"scenarios": args.scenarios, "seed": args.seed, "results": evaluate(args.scenarios, args.seed)}, indent=2))
+        print(
+            json.dumps(
+                {"scenarios": args.scenarios, "seed": args.seed, "results": evaluate(args.scenarios, args.seed)},
+                indent=2,
+            )
+        )
+
 
 if __name__ == "__main__":
     main()

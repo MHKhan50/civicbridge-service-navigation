@@ -20,7 +20,9 @@ def _fake(n, seed):
 
 
 def test_threshold_for():
-    pred = np.array(["a", "a", "b", "oos"]); conf = np.array([0.9, 0.5, 0.7, 0.99]); ins = np.array([1, 1, 1, 0], bool)
+    pred = np.array(["a", "a", "b", "oos"])
+    conf = np.array([0.9, 0.5, 0.7, 0.99])
+    ins = np.array([1, 1, 1, 0], bool)
     assert oo.threshold_for(pred, conf, ins, 2 / 3) == 0.7
 
 

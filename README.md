@@ -1,5 +1,7 @@
 # CivicBridge: Public-Service Navigation
 
+[![CI](https://github.com/MHKhan50/civicbridge-service-navigation/actions/workflows/ci.yml/badge.svg)](https://github.com/MHKhan50/civicbridge-service-navigation/actions/workflows/ci.yml)
+
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25134619.svg)](https://doi.org/10.5281/zenodo.25134619)
 
 **Can a workflow of small, checkable steps help people find which public services they may be eligible for, while
@@ -71,6 +73,18 @@ Kaggle CPU notebook: `notebooks/clinc_oos_cpu.ipynb`.
 
 ## Licence and citation
 MIT. See `CITATION.cff`.
+
+## Development
+
+```bash
+make install   # dependencies
+make test      # unit tests
+make lint      # ruff lint and format check
+make run       # civicbridge --help
+make docker    # build the image and run the CLI
+```
+
+Every push runs lint and tests on Python 3.10 and 3.12 (GitHub Actions).
 
 ## Authors
 

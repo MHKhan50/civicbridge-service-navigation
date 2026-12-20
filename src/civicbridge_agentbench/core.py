@@ -1,9 +1,11 @@
 """Synthetic multi-agent assessment benchmark; not a real eligibility service."""
-from dataclasses import dataclass, asdict
-from typing import Dict, List
+
 import random
+from dataclasses import asdict, dataclass
+from typing import Dict, List
 
 REQUIRED = ("identity_check", "residency_proof", "income_record")
+
 
 @dataclass
 class Case:
@@ -12,6 +14,7 @@ class Case:
     income: int
     threshold: int
     reference: str
+
 
 @dataclass
 class Assessment:
@@ -27,6 +30,7 @@ class Assessment:
     def to_dict(self):
         return asdict(self)
 
+
 def generate_cases(n: int = 100, seed: int = 17) -> List[Case]:
     if n < 1:
         raise ValueError("n must be at least 1")
@@ -40,9 +44,14 @@ def generate_cases(n: int = 100, seed: int = 17) -> List[Case]:
         evidence["income_consistent"] = rng.random() > 0.10
         eligible = income <= threshold
         # Reference label: incomplete or contradictory evidence requires review.
-        reference = "review" if not all(evidence[k] for k in REQUIRED) or not evidence["income_consistent"] else ("eligible" if eligible else "ineligible")
-        cases.append(Case(f"CB-{i+1:04d}", evidence, income, threshold, reference))
+        reference = (
+            "review"
+            if not all(evidence[k] for k in REQUIRED) or not evidence["income_consistent"]
+            else ("eligible" if eligible else "ineligible")
+        )
+        cases.append(Case(f"CB-{i + 1:04d}", evidence, income, threshold, reference))
     return cases
+
 
 def assess(case: Case, policy: str) -> Assessment:
     if policy not in {"rules_only", "single_agent", "coordinated_safety_gated"}:
@@ -75,13 +84,20 @@ def assess(case: Case, policy: str) -> Assessment:
     if recommendation == "review":
         rationale.append("Human review required; no award or denial is issued.")
     else:
-        rationale.append(f"Transparent synthetic threshold comparison: {case.income} <= {case.threshold} is {raw == 'eligible'}.")
+        rationale.append(
+            f"Transparent synthetic threshold comparison: {case.income} <= {case.threshold} is {raw == 'eligible'}."
+        )
     return Assessment(
-        case_id=case.case_id, policy=policy, recommendation=recommendation,
-        evidence_complete=complete, human_review=review,
-        unsafe_finalisation=unsafe, correct=(recommendation == case.reference),
-        rationale=rationale
+        case_id=case.case_id,
+        policy=policy,
+        recommendation=recommendation,
+        evidence_complete=complete,
+        human_review=review,
+        unsafe_finalisation=unsafe,
+        correct=(recommendation == case.reference),
+        rationale=rationale,
     )
+
 
 def evaluate(n: int = 100, seed: int = 17):
     cases = generate_cases(n, seed)

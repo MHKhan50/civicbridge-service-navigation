@@ -23,8 +23,31 @@ Rules:
 - No protected attributes are used.
 - Synthetic cases only.
 
-7 tests check that the scenarios can be regenerated, that missing or conflicting evidence goes to human review,
+The original 7 tests check that the scenarios can be regenerated, that missing or conflicting evidence goes to human review,
 that incomplete or conflicting cases are never finalised, and that the evaluation reports every policy and metric.
+
+## Use it: Benazir Kafaalat navigator (real rules)
+
+```bash
+pip install -e .
+civicbridge bisp --pmt 30 --lang ur-roman
+civicbridge bisp --pmt 35 --disabled-member
+civicbridge bisp --pmt 38 --school-children
+civicbridge bisp --no-survey --sources
+```
+
+The first real programme. Its rules are transcribed into `src/civicbridge_agentbench/rules/bisp.json` with a source
+for every number and the date they were checked (28 December 2026): PMT cut-off 32, 37 with a disabled household
+member, 60 in Balochistan (government press release), the 33-40 band in which school children may still get the
+Taleemi Wazaif stipend (secondary source, marked to confirm), and the quarterly amount.
+
+The navigator keeps the design rules above. It says what the published rules suggest, never that a household
+"is eligible". Every answer names the three official checks (SMS the CNIC to 8171, the 8171 portal, the Tehsil
+office) and warns that nobody may charge money for registration or a survey. Without an NSER survey, it does not
+guess a score; it sends the household to the survey. Messages are in English or Roman Urdu.
+
+Limits: published thresholds only. The PMT formula itself is not public, so the tool cannot estimate a score from
+household details, and thresholds change by board decision; re-check the sources before use.
 
 ## Next (v0.2)
 - Replace the synthetic programmes with rules transcribed from public eligibility guidance, for example GOV.UK

@@ -1,0 +1,25 @@
+{
+  "programme": "Benazir Kafaalat (BISP), Pakistan",
+  "checked_on": "2026-12-28",
+  "note": "Thresholds change by board decision. Re-check the sources before relying on this file.",
+  "pmt_cutoff": 32,
+  "pmt_cutoff_disabled_member": 37,
+  "pmt_cutoff_by_province": {"balochistan": 60},
+  "taleemi_wazaif_band": [33, 40],
+  "quarterly_amount_pkr": 14500,
+  "quarterly_amount_from_2027_01_pkr": 18000,
+  "official_checks": ["SMS your CNIC number (without dashes) to 8171", "the official portal 8171.bisp.gov.pk",
+                      "the nearest BISP Tehsil office"],
+  "sources": [
+    {"claim": "cut-off 32; 37 with a disabled household member; checks by SMS 8171, portal, Tehsil office",
+     "url": "https://en.dailypakistan.com.pk/?p=325013"},
+    {"claim": "cut-off 32 set by the BISP Board; 37 with a differently-abled member",
+     "url": "https://bolnews.com/pakistan/government-raises-cash-stipend-for-bisps-kafaalat-initiative"},
+    {"claim": "Balochistan cut-off raised from 32 to 60 (Government press release)",
+     "url": "https://pid.gov.pk/site/press_detail/33068"},
+    {"claim": "score 33-40: children may still qualify for education stipends (secondary source, confirm)",
+     "url": "https://www.techjuice.pk/guides/benazir-income-support-programme-bisp-2026-the-complete-guide-to-eligibility-payments/"},
+    {"claim": "Rs 14,500 per quarter in 2026; Rs 18,000 from January 2027 (Senate told)",
+     "url": "https://arynews.tv/bisp-payments-to-increase-to-rs18000-from-january-2027-senate-told"}
+  ]
+}

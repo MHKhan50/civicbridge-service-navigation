@@ -109,6 +109,13 @@ make docker    # build the image and run the CLI
 
 Every push runs lint and tests on Python 3.10 and 3.12 (GitHub Actions).
 
+## Limits
+
+- The BISP navigator gives an indication, not a decision: only a NADRA/BISP survey sets the real PMT score, and the
+  cut-offs and amounts are from official sources checked on 28 Dec 2026, so check them again before relying on them.
+- The routing study uses public request text; it has not been tested with real callers or case workers.
+- Anything outside the rules goes to a person; the tool never tells someone they are not eligible.
+
 ## Authors
 
 **Muzammal Hussain**

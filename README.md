@@ -9,22 +9,7 @@ never denying anyone automatically and always sending missing or conflicting evi
 
 Version `0.1.0` (prototype) · Python 3.9+ · standard library only · synthetic cases, plus a real-data study on CLINC150
 
-## Design
-| Step | Role |
-|---|---|
-| IntakeAgent | checks required fields and evidence references |
-| EvidenceAgent | checks that evidence is present and consistent |
-| EligibilityAgent | applies transparent rules (synthetic programmes) |
-| SafetyAgent | blocks any final decision that is not supported by evidence |
-| CoordinatorAgent | assembles an auditable result |
-
-Rules:
-- The output is a **review recommendation**, never an award or a denial.
-- No protected attributes are used.
-- Synthetic cases only.
-
-The original 7 tests check that the scenarios can be regenerated, that missing or conflicting evidence goes to human review,
-that incomplete or conflicting cases are never finalised, and that the evaluation reports every policy and metric.
+**Main finding (real data):** Every extra point of automation lets more out-of-scope requests through.
 
 ## Use it: Benazir Kafaalat navigator (real rules)
 
@@ -48,19 +33,6 @@ guess a score; it sends the household to the survey. Messages are in English or 
 
 Limits: published thresholds only. The PMT formula itself is not public, so the tool cannot estimate a score from
 household details, and thresholds change by board decision; re-check the sources before use.
-
-## Next (v0.2)
-- Replace the synthetic programmes with rules transcribed from public eligibility guidance, for example GOV.UK
-  pages. Record each rule's source and date.
-- Build a test set of hand-written cases with known correct outcomes.
-- Compare rule-based, single-agent and multi-agent versions on correctness, how often they ask for a human, and audit
-  completeness.
-
-## Run
-```bash
-pip install -e ".[dev]" && pytest -q
-```
-See `docs/RESEARCH_PROTOCOL.md` and `REFERENCES.md`.
 
 ## Real-data study: routing requests, and handing out-of-scope ones to a person
 
@@ -94,8 +66,46 @@ Findings:
 Limits: one classical classifier; English only; CLINC150's out-of-scope requests are not public-service requests.
 Kaggle CPU notebook: `notebooks/clinc_oos_cpu.ipynb`.
 
-## Licence and citation
-MIT. See `CITATION.cff`.
+## Design
+| Step | Role |
+|---|---|
+| IntakeAgent | checks required fields and evidence references |
+| EvidenceAgent | checks that evidence is present and consistent |
+| EligibilityAgent | applies transparent rules (synthetic programmes) |
+| SafetyAgent | blocks any final decision that is not supported by evidence |
+| CoordinatorAgent | assembles an auditable result |
+
+Rules:
+- The output is a **review recommendation**, never an award or a denial.
+- No protected attributes are used.
+- Synthetic cases only.
+
+The original 7 tests check that the scenarios can be regenerated, that missing or conflicting evidence goes to human review,
+that incomplete or conflicting cases are never finalised, and that the evaluation reports every policy and metric.
+
+## Run
+```bash
+pip install -e ".[dev]" && pytest -q
+```
+See `docs/RESEARCH_PROTOCOL.md` and `REFERENCES.md`.
+
+## Limits
+
+- The BISP navigator gives an indication, not a decision: only a NADRA/BISP survey sets the real PMT score, and the
+  cut-offs and amounts are from official sources checked on 28 Dec 2026, so check them again before relying on them.
+- The routing study uses public request text; it has not been tested with real callers or case workers.
+- Anything outside the rules goes to a person; the tool never tells someone they are not eligible.
+
+- **Use it:** Published thresholds only. The PMT formula itself is not public, so the tool cannot estimate a score from household details, and thresholds change by board decision; re-check the sources before use.
+- **Real-data study:** One classical classifier; English only; CLINC150's out-of-scope requests are not public-service requests.
+
+## Roadmap
+
+- Replace the synthetic programmes with rules transcribed from public eligibility guidance, for example GOV.UK
+  pages. Record each rule's source and date.
+- Build a test set of hand-written cases with known correct outcomes.
+- Compare rule-based, single-agent and multi-agent versions on correctness, how often they ask for a human, and audit
+  completeness.
 
 ## Development
 
@@ -109,12 +119,8 @@ make docker    # build the image and run the CLI
 
 Every push runs lint and tests on Python 3.10 and 3.12 (GitHub Actions).
 
-## Limits
-
-- The BISP navigator gives an indication, not a decision: only a NADRA/BISP survey sets the real PMT score, and the
-  cut-offs and amounts are from official sources checked on 28 Dec 2026, so check them again before relying on them.
-- The routing study uses public request text; it has not been tested with real callers or case workers.
-- Anything outside the rules goes to a person; the tool never tells someone they are not eligible.
+## Licence and citation
+MIT. See `CITATION.cff`.
 
 ## Authors
 

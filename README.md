@@ -45,6 +45,26 @@ guess a score; it sends the household to the survey. Messages are in English or 
 Limits: published thresholds only. The PMT formula itself is not public, so the tool cannot estimate a score from
 household details, and thresholds change by board decision; re-check the sources before use.
 
+## Use it: which services a household may qualify for
+
+```bash
+civicbridge navigate --nation scotland --age 34 --couple --child 3 --child 9 --benefit universal_credit \
+    --have identity --checklist checklist.md --log cases.jsonl
+civicbridge navigate --text "Faisalabad, umar 40, 2 bachay 5 saal aur 8 saal, cnic nahi" --lang ur-roman
+civicbridge stats cases.jsonl
+```
+
+The navigator screens one household against UK programmes (Universal Credit, Pension Credit, Council Tax
+Reduction), Scotland's own (Scottish Child Payment, free bus travel) and Pakistan's (BISP, Sehat Card, zakat, and a
+CNIC from NADRA first). Results come most likely and most valuable first, with a rough yearly value where the rule
+gives a figure, the evidence still to gather and how to apply.
+
+It never refuses anyone. A rule that clearly fails shows as "unlikely, a person should confirm". Missing facts, and
+documents that disagree with each other (incomes more than 10% apart, different addresses), always send the case to
+a person. The tool keeps no names or identity numbers, and the log stores only a hash of the facts. The rules live
+in `rules/uk.json` and `rules/pakistan.json`, each dated and linked to its sources; amounts change every April, so
+check them before relying on a figure. Situations can also be described in English or Roman Urdu with `--text`.
+
 ## Real-data study: routing requests, and handing out-of-scope ones to a person
 
 `oos_study/oos_study.py` uses CLINC150 (Larson et al., EMNLP 2019; CC BY 3.0), "plus" version: 150 everyday service

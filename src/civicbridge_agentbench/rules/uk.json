@@ -1,0 +1,65 @@
+{
+  "checked_on": "2026-12-31",
+  "note": "Simplified screening rules, not a decision. Amounts change every April; confirm on the linked page before relying on a figure.",
+  "programmes": [
+    {
+      "id": "universal_credit",
+      "name": "Universal Credit",
+      "nations": ["england", "scotland", "wales", "northern_ireland"],
+      "needs": {"age_min": 18, "under_pension_age": true, "savings_max": 16000},
+      "soft": {"low_income": true},
+      "notes": ["Savings between £6,000 and £16,000 reduce the award (£4.35 a month for every £250).",
+                "Some 16 and 17 year olds, and people moved from tax credits by a Migration Notice, follow different rules."],
+      "evidence": ["identity", "address", "bank_account", "income_record", "rent_or_housing_costs"],
+      "apply": "Apply online at gov.uk/apply-universal-credit or call the Universal Credit helpline.",
+      "sources": ["https://gov.uk/universal-credit/who-can-get-universal-credit",
+                  "https://www.gov.uk/guidance/universal-credit-money-savings-and-investments"]
+    },
+    {
+      "id": "pension_credit",
+      "name": "Pension Credit",
+      "nations": ["england", "scotland", "wales"],
+      "needs": {"pension_age": true},
+      "income_weekly_max": {"single": 227.10, "couple": 346.60, "rates_year": "2025-26"},
+      "notes": ["People with a disability, caring responsibilities or housing costs can qualify on a higher income.",
+                "Pension Credit also unlocks help such as Winter Fuel support and Council Tax Reduction."],
+      "evidence": ["identity", "national_insurance_number", "income_record", "bank_account"],
+      "apply": "Claim online at gov.uk/pension-credit or call the Pension Credit claim line.",
+      "sources": ["https://www.gov.uk/pensioncredit/eligibility", "https://www.gov.uk/pension-credit/what-youll-get"]
+    },
+    {
+      "id": "council_tax_reduction",
+      "name": "Council Tax Reduction",
+      "nations": ["england", "scotland", "wales"],
+      "needs": {},
+      "soft": {"low_income_or_benefit": true},
+      "notes": ["Each council sets its own scheme; ask the council for its rules."],
+      "evidence": ["identity", "address", "income_record", "council_tax_bill"],
+      "apply": "Apply to your local council.",
+      "sources": []
+    },
+    {
+      "id": "scottish_child_payment",
+      "name": "Scottish Child Payment",
+      "nations": ["scotland"],
+      "needs": {"child_under_16": true, "qualifying_benefit": true},
+      "amount": "£28.20 a week per eligible child (2026-27, CPAG)",
+      "notes": ["Qualifying benefits include Universal Credit and Pension Credit.",
+                "Only one person can get it for a child."],
+      "evidence": ["identity", "child_birth_date", "benefit_award_letter"],
+      "apply": "Apply at mygov.scot/scottish-child-payment or call Social Security Scotland.",
+      "sources": ["https://cpag.org.uk/scotland/welfare-rights/scottish-benefits/payments-children/scottish-child-payment",
+                  "https://www.citizensadvice.org.uk/scotland/benefits/help-if-on-a-low-income/scottish-child-payment-s/"]
+    },
+    {
+      "id": "scotland_free_bus",
+      "name": "Free bus travel in Scotland",
+      "nations": ["scotland"],
+      "needs": {"any_of": ["age_under_22", "age_60_plus", "disabled"]},
+      "notes": ["Under-22s apply through the Young Scot or National Entitlement Card route; 60+ and disabled people get the National Entitlement Card. Confirm on Transport Scotland's pages."],
+      "evidence": ["identity", "proof_of_age_or_disability", "photo"],
+      "apply": "Apply for a National Entitlement Card through your council or the online application.",
+      "sources": []
+    }
+  ]
+}

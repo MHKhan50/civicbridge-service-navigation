@@ -4,7 +4,7 @@ import json
 from .core import assess, evaluate, generate_cases
 
 
-def main():
+def main(argv=None):
     parser = argparse.ArgumentParser(prog="civicbridge")
     sub = parser.add_subparsers(dest="command", required=True)
     sub.add_parser("demo")
@@ -19,7 +19,29 @@ def main():
     b.add_argument("--school-children", action="store_true")
     b.add_argument("--lang", default="en", choices=["en", "ur-roman"])
     b.add_argument("--sources", action="store_true")
-    args = parser.parse_args()
+    n = sub.add_parser("navigate", help="which UK, Scottish or Pakistani services a household may qualify for")
+    n.add_argument("--text", help="describe the situation in English or Roman Urdu instead of the options below")
+    n.add_argument("--nation", choices=["england", "scotland", "wales", "northern_ireland", "pakistan"])
+    n.add_argument("--age", type=int)
+    n.add_argument("--couple", action="store_true")
+    n.add_argument("--savings", type=float)
+    n.add_argument("--weekly-income", type=float)
+    n.add_argument("--child", type=int, action="append", default=[], help="a child's age (repeat for each child)")
+    n.add_argument("--benefit", action="append", default=[], help="a benefit already received, e.g. universal_credit")
+    n.add_argument("--disabled", action="store_true")
+    n.add_argument("--low-income", action="store_true")
+    n.add_argument("--cnic", choices=["yes", "no"])
+    n.add_argument("--have", action="append", default=[], help="evidence already ready, e.g. identity, address")
+    n.add_argument("--income-on-doc", type=float, action="append", default=[], help="weekly income on a document")
+    n.add_argument("--address-on-doc", action="append", default=[], help="address on a document")
+    n.add_argument("--lang", default="en", choices=["en", "ur-roman"])
+    n.add_argument("--checklist", help="write a printable checklist (Markdown) here")
+    n.add_argument("--log", help="append the outcome to this log (no names or identity numbers)")
+    st = sub.add_parser("stats", help="how many cases went to each service, and how many to a person")
+    st.add_argument("log")
+    args = parser.parse_args(argv)
+    if args.command in ("navigate", "stats"):
+        return _navigate(parser, args)
     if args.command == "bisp":
         from .bisp import RULES, message, navigate
 
@@ -44,6 +66,52 @@ def main():
                 indent=2,
             )
         )
+
+
+def _navigate(parser, a):
+    from pathlib import Path
+
+    from . import navigator as nav
+
+    if a.command == "stats":
+        print(json.dumps(nav.stats(Path(a.log)), indent=2))
+        return 0
+    facts = nav.parse_text(a.text) if a.text else {}
+    for key, val in (("nation", a.nation), ("age", a.age), ("savings", a.savings), ("weekly_income", a.weekly_income)):
+        if val is not None:
+            facts[key] = val
+    if "nation" not in facts or "age" not in facts:
+        parser.error("say where the household lives and the age (--nation, --age, or in --text)")
+    person = nav.Person(
+        nation=facts["nation"],
+        age=facts["age"],
+        couple=a.couple or bool(facts.get("couple")),
+        savings=facts.get("savings", 0.0),
+        weekly_income=facts.get("weekly_income"),
+        children_ages=a.child or facts.get("children_ages", []),
+        benefits=a.benefit or facts.get("benefits", []),
+        disabled=a.disabled or bool(facts.get("disabled")),
+        low_income=True if a.low_income else facts.get("low_income"),
+        has_cnic={"yes": True, "no": False}.get(a.cnic, facts.get("has_cnic")),
+        evidence=a.have,
+        reported_incomes=a.income_on_doc,
+        reported_addresses=a.address_on_doc,
+    )
+    res = nav.screen(person)
+    for r in res["results"]:
+        value = f", about £{r['estimate_gbp_year']:,.0f} a year" if r["estimate_gbp_year"] else ""
+        print(f"{r['name']}: {r['status']}{value}")
+        for why in r["reasons"]:
+            print(f"   - {why}")
+    for c in res["conflicts"]:
+        print("FOR A PERSON TO CHECK:", c)
+    print(f"\nRules checked on {res['checked_on']}. This is a screening, never a refusal; an adviser decides.")
+    if a.checklist:
+        Path(a.checklist).write_text(nav.checklist(person, res, a.lang), encoding="utf-8")
+        print(f"checklist written to {a.checklist}")
+    if a.log:
+        nav.log_case(Path(a.log), person, res)
+    return 0
 
 
 if __name__ == "__main__":

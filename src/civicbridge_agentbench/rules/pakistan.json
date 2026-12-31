@@ -1,0 +1,48 @@
+{
+  "checked_on": "2026-12-31",
+  "note": "Pakistan programmes: screening only. BISP has its own detailed navigator (civicbridge bisp). Confirm everything with the official office.",
+  "programmes": [
+    {
+      "id": "bisp",
+      "name": "Benazir Kafaalat (BISP)",
+      "nations": ["pakistan"],
+      "needs": {"cnic": true},
+      "soft": {"low_income": true},
+      "notes": ["Eligibility depends on the household's PMT score from the NSER survey; run `civicbridge bisp` for the published cut-offs."],
+      "evidence": ["cnic", "household_survey"],
+      "apply": "SMS your CNIC number to 8171, use the 8171 portal, or visit the BISP Tehsil office.",
+      "sources": ["https://pid.gov.pk/site/press_detail/33068"]
+    },
+    {
+      "id": "sehat_card",
+      "name": "Sehat Card (health insurance)",
+      "nations": ["pakistan"],
+      "needs": {"cnic": true},
+      "notes": ["Coverage and who is included differ by province and have changed over time; check with the provincial Sehat Sahulat helpline."],
+      "evidence": ["cnic"],
+      "apply": "Check with the Sehat Sahulat Programme helpline or a listed hospital's desk.",
+      "sources": []
+    },
+    {
+      "id": "zakat",
+      "name": "Zakat support",
+      "nations": ["pakistan"],
+      "needs": {"cnic": true},
+      "soft": {"low_income": true},
+      "notes": ["Decided by the local zakat committee; this tool only prepares the paperwork."],
+      "evidence": ["cnic", "income_record", "local_verification"],
+      "apply": "Contact the local zakat committee or the district zakat office.",
+      "sources": []
+    },
+    {
+      "id": "nadra_cnic",
+      "name": "CNIC from NADRA (needed first)",
+      "nations": ["pakistan"],
+      "needs": {"no_cnic": true},
+      "notes": ["Most programmes need a valid CNIC before anything else."],
+      "evidence": ["b_form_or_parent_cnic"],
+      "apply": "Visit a NADRA registration centre or use the Pak-ID app.",
+      "sources": []
+    }
+  ]
+}

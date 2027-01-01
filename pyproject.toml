@@ -15,6 +15,7 @@ dev = ["pytest>=7.4"]
 
 [project.scripts]
 civicbridge = "civicbridge_agentbench.cli:main"
+civicbridge-mcp = "civicbridge_agentbench.mcp_server:main"
 
 [tool.setuptools.package-data]
 civicbridge_agentbench = ["rules/*.json"]

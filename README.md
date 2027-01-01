@@ -176,6 +176,18 @@ Both are single HTML files that work offline. A screening is never a refusal; th
 
 <img src="docs/images/household_page_phone.png" alt="The household page on a phone" width="300">
 
+
+## Use it as an MCP server
+
+MCP (Model Context Protocol) is the open standard agents and AI apps use to find and call each other's tools.
+`civicbridge-mcp` (or `python -m civicbridge_agentbench.mcp_server`) starts civicbridge-agentbench as an MCP server over stdio, with no extra packages:
+its commands become tools that MUAVİN, other agents, or any MCP client can call. Commands that serve, send, publish
+or delete are not offered, so a person still takes those steps. A client configuration looks like:
+
+```json
+{"mcpServers": {"civicbridge": {"command": "civicbridge-mcp"}}}
+```
+
 ## Authors
 
 **Muzammal Hussain**

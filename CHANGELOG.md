@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- MCP server (`civicbridge-mcp`): the agent's commands as tools for other agents and MCP clients.
 - `--form-guide`: what each part of the application form asks and what to have ready.
 - `ask`: one front door; help questions screened, service reports routed.
 - `navigate --json`: one JSON line (missing questions, or the screening), used by ULAK's WhatsApp link.

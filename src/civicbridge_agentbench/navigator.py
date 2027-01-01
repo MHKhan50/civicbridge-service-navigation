@@ -274,3 +274,20 @@ def stats(path: Path) -> dict:
             d[r["status"].split(",")[0]] += 1
             d["to_person"] += int(r["person_review"])
     return {"cases": n, "sent_to_a_person": review, "programmes": by_prog}
+
+
+def form_guide(screen_result: dict, lang: str = "en") -> str:
+    """What each part of the application form asks, for the programmes worth applying for."""
+    data = json.loads((Path(__file__).parent / "rules" / "forms.json").read_text(encoding="utf-8"))
+    ur = lang == "ur-roman"
+    lines = ["# " + ("Form bharne ki tayyari" if ur else "Getting ready for the form"), "",
+             f"{data['note']} (checked {data['checked_on']})", ""]
+    for r in screen_result["results"]:
+        f = data["forms"].get(r["programme"])
+        if not f or r["status"].startswith("unlikely"):
+            continue
+        lines += [f"## {r['name']}", "", "| Part of the form | What it asks | Have ready |", "|---|---|---|"]
+        lines += [f"| {a} | {b} | {c} |" for a, b, c in f["sections"]]
+        lines += ["", f"Official page: {f['source']}", ""]
+    lines.append("You fill in and submit the form yourself; an adviser can go through it with you free of charge.")
+    return "\n".join(lines) + "\n"

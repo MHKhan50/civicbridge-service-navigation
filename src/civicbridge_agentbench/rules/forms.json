@@ -1,0 +1,35 @@
+{
+  "checked_on": "2027-01-01",
+  "note": "What each part of the application asks, in plain words, and what to have ready. Forms change: the official page is the source.",
+  "forms": {
+    "universal_credit": {"source": "https://www.gov.uk/apply-universal-credit", "sections": [
+      ["About you", "Your name, date of birth, National Insurance number, contact details and nationality.", "National Insurance number; email address and phone number"],
+      ["Where you live", "Your address, whether you rent, own or live with family, and your housing costs.", "Tenancy agreement or rent statement; landlord's name and address"],
+      ["Who you live with", "Partner and children in your home, and anyone else living with you.", "Children's dates of birth; partner's details (couples claim together)"],
+      ["Money coming in", "Earnings from work, other benefits, pensions and any other income.", "Recent payslips; letters about other benefits or pensions"],
+      ["Savings and capital", "Money in bank accounts, savings, shares and property other than your home.", "Bank and savings statements"],
+      ["Health and disability", "Any health condition that affects your ability to work.", "Fit notes (sick notes) and letters from your GP or hospital"],
+      ["Childcare", "Childcare costs you pay so that you can work.", "Childcare provider's name and bills"],
+      ["Bank account", "Where the payment should go.", "Account number and sort code"],
+      ["Identity check", "Proving who you are online or at a Jobcentre appointment.", "Passport or driving licence; bank card details"]]},
+    "pension_credit": {"source": "https://www.gov.uk/pension-credit/how-to-claim", "sections": [
+      ["About you and your partner", "Names, dates of birth and National Insurance numbers.", "National Insurance numbers"],
+      ["Income", "State Pension, other pensions, earnings and other benefits.", "Pension statements and benefit letters"],
+      ["Savings and property", "Savings, investments and property other than your home.", "Bank and savings statements"],
+      ["Housing", "Rent, mortgage interest, service charges.", "Rent or mortgage statements"],
+      ["Bank account", "Where the payment should go.", "Account number and sort code"]]},
+    "scottish_child_payment": {"source": "https://www.mygov.scot/scottish-child-payment", "sections": [
+      ["About you", "Your details and National Insurance number.", "National Insurance number"],
+      ["Your children", "Each child you look after who is under 16.", "Children's names and dates of birth"],
+      ["Qualifying benefit", "The benefit you already get, such as Universal Credit.", "Your benefit award letter"],
+      ["Bank account", "Where the payment should go.", "Account number and sort code"]]},
+    "bisp": {"source": "https://bisp.gov.pk", "sections": [
+      ["Registration check", "Whether the household is in the survey: SMS the CNIC number to 8171.", "The woman applicant's valid CNIC"],
+      ["Household survey (NSER)", "Who lives in the home, income, assets and living conditions, asked at a BISP office or by a surveyor.", "CNICs and B-forms of all household members"],
+      ["Payment", "Collecting the payment at a designated point with biometric check.", "The applicant's CNIC; the registered mobile SIM in her name"]]},
+    "nadra_cnic": {"source": "https://www.nadra.gov.pk", "sections": [
+      ["Identity and family", "Your details and your parents' or family members' CNIC numbers to link your record.", "Birth certificate or B-form; a parent's or family member's CNIC"],
+      ["Biometrics", "Photo and fingerprints taken at the centre.", "Attend in person"],
+      ["Address", "Present and permanent address.", "Any document with the address, if you have one"]]}
+  }
+}

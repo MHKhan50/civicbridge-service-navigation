@@ -181,3 +181,15 @@ Both are single HTML files that work offline. A screening is never a refusal; th
 **Muzammal Hussain**
 
 Software engineer, data scientist and AI researcher based in Glasgow, United Kingdom (ORCID: [0009-0001-2570-5686](https://orcid.org/0009-0001-2570-5686)).
+
+## Getting ready for the form
+
+`civicbridge navigate ... --form-guide form.md` explains, for each programme worth applying for, what each part of
+the application asks and what to have ready (Universal Credit, Pension Credit, Scottish Child Payment, BISP, CNIC),
+with the official page. The person fills in and submits the form themselves.
+
+## One front door with service routing
+
+`civicbridge ask "the bins were missed again, and can I get help with council tax?"` sorts the message: a help
+question goes to the screening, a service report goes to the service-routing project (set `ROUTING_CMD` to its
+`civicbridge` command, installed in its own environment), which files it with a reference. A message can be both.

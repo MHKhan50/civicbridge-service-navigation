@@ -36,6 +36,7 @@ def main(argv=None):
     n.add_argument("--income-on-doc", type=float, action="append", default=[], help="weekly income on a document")
     n.add_argument("--address-on-doc", action="append", default=[], help="address on a document")
     n.add_argument("--lang", default="en", choices=["en", "ur-roman"])
+    n.add_argument("--form-guide", help="write what each part of the application form asks, and what to have ready")
     n.add_argument("--checklist", help="write a printable checklist (Markdown) here")
     n.add_argument("--page", help="write a phone page for the household here (large text, reads aloud)")
     n.add_argument("--case-page", help="write a case page for an advice worker here (reasons, evidence, notes)")
@@ -43,7 +44,25 @@ def main(argv=None):
     n.add_argument("--json", action="store_true", help="print one JSON line (for ULAK and other programs)")
     st = sub.add_parser("stats", help="how many cases went to each service, and how many to a person")
     st.add_argument("log")
+    ak = sub.add_parser("ask", help="one front door: a help question is screened, a service report is routed")
+    ak.add_argument("text")
+    ak.add_argument("--routing-cmd", help="the service-routing project's command (default: ROUTING_CMD)")
+    ak.add_argument("--out", default="routed")
     args = parser.parse_args(argv)
+    if args.command == "ask":
+        from . import pipeline as PL
+
+        kinds = PL.kind(args.text)
+        if "report" in kinds:
+            recs = PL.route(args.text, args.routing_cmd, args.out)
+            if recs is None:
+                print("report: the service-routing project is not set up (ROUTING_CMD); nothing was filed")
+            for r in recs or []:
+                print(f"report filed: {r['ref']} to {r['department']}{' (URGENT)' if r.get('urgent') else ''}, "
+                      f"expected by {r.get('expected_by', '')}")
+        if "help" in kinds:
+            return main(["navigate", "--text", args.text])
+        return 0
     if args.command in ("navigate", "stats"):
         return _navigate(parser, args)
     if args.command == "bisp":
@@ -124,6 +143,9 @@ def _navigate(parser, a):
     for c in res["conflicts"]:
         print("FOR A PERSON TO CHECK:", c)
     print(f"\nRules checked on {res['checked_on']}. This is a screening, never a refusal; an adviser decides.")
+    if a.form_guide:
+        Path(a.form_guide).write_text(nav.form_guide(res, a.lang), encoding="utf-8")
+        print(f"form guide written to {a.form_guide}")
     if a.checklist:
         Path(a.checklist).write_text(nav.checklist(person, res, a.lang), encoding="utf-8")
         print(f"checklist written to {a.checklist}")

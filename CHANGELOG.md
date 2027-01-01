@@ -1,0 +1,11 @@
+# Changelog
+
+All notable changes to this project, newest first.
+
+## 2026-12-31
+
+- Multi-programme navigator: UK, Scottish and Pakistani services with dated rules, conflicting-evidence checks, rough values, Roman Urdu questions, checklist, case log without identity numbers, and stats
+
+## 2026-12-30
+
+- Easy start: a local web page for every command, and a double-click start file

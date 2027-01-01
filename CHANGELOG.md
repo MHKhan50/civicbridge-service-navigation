@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- `navigate --json`: one JSON line (missing questions, or the screening), used by ULAK's WhatsApp link.
 - `navigate --audio`: a voice recording as the question, transcribed on this computer.
 - Phone page for the household (reads aloud, Roman Urdu labels, nearest free advice) and a printable case page for advice workers.
 

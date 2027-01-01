@@ -40,6 +40,7 @@ def main(argv=None):
     n.add_argument("--page", help="write a phone page for the household here (large text, reads aloud)")
     n.add_argument("--case-page", help="write a case page for an advice worker here (reasons, evidence, notes)")
     n.add_argument("--log", help="append the outcome to this log (no names or identity numbers)")
+    n.add_argument("--json", action="store_true", help="print one JSON line (for ULAK and other programs)")
     st = sub.add_parser("stats", help="how many cases went to each service, and how many to a person")
     st.add_argument("log")
     args = parser.parse_args(argv)
@@ -88,6 +89,11 @@ def _navigate(parser, a):
     for key, val in (("nation", a.nation), ("age", a.age), ("savings", a.savings), ("weekly_income", a.weekly_income)):
         if val is not None:
             facts[key] = val
+    if a.json and ("nation" not in facts or "age" not in facts):
+        ask = [q for k, q in (("nation", "Which country or area do you live in?"), ("age", "How old are you?"))
+               if k not in facts]
+        print(json.dumps({"complete": False, "ask": ask, "facts": facts}))
+        return 3
     if "nation" not in facts or "age" not in facts:
         parser.error("say where the household lives and the age (--nation, --age, or in --text)")
     person = nav.Person(
@@ -106,6 +112,10 @@ def _navigate(parser, a):
         reported_addresses=a.address_on_doc,
     )
     res = nav.screen(person)
+    if a.json:
+        print(json.dumps({"complete": True, "facts": facts, "results": res["results"], "conflicts": res["conflicts"],
+                          "checked_on": res["checked_on"]}, default=str))
+        return 0
     for r in res["results"]:
         value = f", about £{r['estimate_gbp_year']:,.0f} a year" if r["estimate_gbp_year"] else ""
         print(f"{r['name']}: {r['status']}{value}")

@@ -38,3 +38,15 @@ def test_voice_question_is_read_like_text(monkeypatch, capsys):
     cli.main(["navigate", "--audio", "note.ogg"])
     out = capsys.readouterr().out
     assert "heard: I live in Glasgow" in out and "Universal Credit" in out
+
+
+def test_navigate_json_for_ulak(capsys):
+    import json
+
+    from civicbridge_agentbench import cli
+    assert cli.main(["navigate", "--text", "two children aged 3 and 7, low income", "--json"]) == 3
+    first = json.loads(capsys.readouterr().out.strip().splitlines()[-1])
+    assert first["complete"] is False and first["ask"]
+    assert cli.main(["navigate", "--text", "I live in Glasgow, age 34, two children aged 3 and 7, low income", "--json"]) == 0
+    done = json.loads(capsys.readouterr().out.strip().splitlines()[-1])
+    assert done["complete"] and any("Universal Credit" in r["name"] for r in done["results"])

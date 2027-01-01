@@ -30,3 +30,11 @@ def test_text_is_escaped():
     p, res = _case()
     res["conflicts"] = ["<script>x</script>"]
     assert "<script>x" not in pages.case_page(p, res)
+
+
+def test_voice_question_is_read_like_text(monkeypatch, capsys):
+    from civicbridge_agentbench import cli, voice
+    monkeypatch.setattr(voice, "transcribe", lambda p: "I live in Glasgow, age 34, two children aged 3 and 7, low income")
+    cli.main(["navigate", "--audio", "note.ogg"])
+    out = capsys.readouterr().out
+    assert "heard: I live in Glasgow" in out and "Universal Credit" in out

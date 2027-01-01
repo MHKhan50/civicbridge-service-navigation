@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- `navigate --audio`: a voice recording as the question, transcribed on this computer.
 - Phone page for the household (reads aloud, Roman Urdu labels, nearest free advice) and a printable case page for advice workers.
 
 All notable changes to this project, newest first.

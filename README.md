@@ -153,6 +153,11 @@ Every push runs lint and tests on Python 3.10 and 3.12 (GitHub Actions).
 ## Licence and citation
 MIT. See `CITATION.cff`.
 
+## Voice questions
+
+`civicbridge navigate --audio note.ogg` turns a recording, such as a WhatsApp voice note, into text on this computer
+with faster-whisper, prints what it heard, and reads it like typed text. This helps people who find typing hard.
+
 ## Pages for the household and the adviser
 
 ```bash

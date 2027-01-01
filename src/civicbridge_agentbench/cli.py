@@ -21,6 +21,7 @@ def main(argv=None):
     b.add_argument("--sources", action="store_true")
     n = sub.add_parser("navigate", help="which UK, Scottish or Pakistani services a household may qualify for")
     n.add_argument("--text", help="describe the situation in English or Roman Urdu instead of the options below")
+    n.add_argument("--audio", help="or a voice recording of the situation (transcribed on this computer)")
     n.add_argument("--nation", choices=["england", "scotland", "wales", "northern_ireland", "pakistan"])
     n.add_argument("--age", type=int)
     n.add_argument("--couple", action="store_true")
@@ -78,6 +79,11 @@ def _navigate(parser, a):
     if a.command == "stats":
         print(json.dumps(nav.stats(Path(a.log)), indent=2))
         return 0
+    if a.audio and not a.text:
+        from .voice import transcribe
+
+        a.text = transcribe(a.audio)
+        print(f"heard: {a.text}")
     facts = nav.parse_text(a.text) if a.text else {}
     for key, val in (("nation", a.nation), ("age", a.age), ("savings", a.savings), ("weekly_income", a.weekly_income)):
         if val is not None:

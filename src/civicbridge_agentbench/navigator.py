@@ -215,7 +215,7 @@ def parse_text(text: str) -> dict:
         facts["disabled"] = True
     if re.search(r"wife|husband|biwi|shohar|partner|couple", t):
         facts["couple"] = True
-    if re.search(r"low income|kam aamdani|ghareeb|gareeb|غریب", t):
+    if re.search(r"low income|kam aamdani|aamdani kam|amdani kam|kam amdani|ghareeb|gareeb|غریب", t):
         facts["low_income"] = True
     if re.search(r"no cnic|cnic nahi|card nahi", t):
         facts["has_cnic"] = False

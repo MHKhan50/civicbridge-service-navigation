@@ -84,3 +84,10 @@ def test_cli(tmp_path, capsys):
     )
     assert "Scottish Child Payment: likely" in capsys.readouterr().out and out.exists()
     assert main(["stats", str(log)]) == 0
+
+
+def test_roman_urdu_low_income_word_order():
+    from civicbridge_agentbench.navigator import parse_text
+
+    for t in ("aamdani kam hai", "kam aamdani hai", "amdani kam"):
+        assert parse_text("Pakistan " + t).get("low_income") is True

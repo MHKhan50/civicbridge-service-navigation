@@ -153,6 +153,24 @@ Every push runs lint and tests on Python 3.10 and 3.12 (GitHub Actions).
 ## Licence and citation
 MIT. See `CITATION.cff`.
 
+## Pages for the household and the adviser
+
+```bash
+civicbridge navigate --text "Glasgow mein rehta hoon, umar 34, do bachay 3 aur 7 saal, aamdani kam" \
+    --page household.html --case-page case.html
+```
+
+- **Household page:** large text and big buttons on a phone. It shows each programme (likely, maybe, or a person
+  should check), what to bring and how to apply, with a link to free advice nearby: Citizens Advice, Citizens
+  Advice Scotland, Advice NI, or BISP in Pakistan. **Read aloud** uses the phone's own voice, and `--lang ur-roman`
+  gives Roman Urdu labels.
+- **Case page:** for an advice worker. It shows the facts used, every reason, the evidence still needed, links to
+  the rules, anything a person must check, and a notes box, ready to print. It keeps no names or identity numbers.
+
+Both are single HTML files that work offline. A screening is never a refusal; the office decides.
+
+<img src="docs/images/household_page_phone.png" alt="The household page on a phone" width="300">
+
 ## Authors
 
 **Muzammal Hussain**

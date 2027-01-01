@@ -36,6 +36,8 @@ def main(argv=None):
     n.add_argument("--address-on-doc", action="append", default=[], help="address on a document")
     n.add_argument("--lang", default="en", choices=["en", "ur-roman"])
     n.add_argument("--checklist", help="write a printable checklist (Markdown) here")
+    n.add_argument("--page", help="write a phone page for the household here (large text, reads aloud)")
+    n.add_argument("--case-page", help="write a case page for an advice worker here (reasons, evidence, notes)")
     n.add_argument("--log", help="append the outcome to this log (no names or identity numbers)")
     st = sub.add_parser("stats", help="how many cases went to each service, and how many to a person")
     st.add_argument("log")
@@ -109,6 +111,14 @@ def _navigate(parser, a):
     if a.checklist:
         Path(a.checklist).write_text(nav.checklist(person, res, a.lang), encoding="utf-8")
         print(f"checklist written to {a.checklist}")
+    if a.page or a.case_page:
+        from . import pages
+        if a.page:
+            Path(a.page).write_text(pages.household_page(person, res, a.lang), encoding="utf-8")
+            print(f"household page written to {a.page}")
+        if a.case_page:
+            Path(a.case_page).write_text(pages.case_page(person, res), encoding="utf-8")
+            print(f"case page written to {a.case_page}")
     if a.log:
         nav.log_case(Path(a.log), person, res)
     return 0

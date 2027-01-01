@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Phone page for the household (reads aloud, Roman Urdu labels, nearest free advice) and a printable case page for advice workers.
+
 All notable changes to this project, newest first.
 
 ## 2026-12-31
